@@ -70,32 +70,42 @@ if not app.config.get("JWT_SECRET_KEY"):
 app.config["JWT_ACCESS_TOKEN_EXPIRES"] = 60 * 60 * 4
 
 # =========================================================
-# CORS
+# CORS CONFIGURATION
 # =========================================================
+
+ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "https://ciphercore-security-suite.vercel.app",
+]
 
 CORS(
     app,
-    origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-    ],
-    methods=[
-        "GET",
-        "POST",
-        "PUT",
-        "PATCH",
-        "DELETE",
-        "OPTIONS",
-    ],
-    allow_headers=[
-        "Content-Type",
-        "Authorization",
-    ],
-    expose_headers=[
-        "Content-Disposition",
-    ],
+    resources={
+        r"/api/*": {
+            "origins": ALLOWED_ORIGINS,
+            "methods": [
+                "GET",
+                "POST",
+                "PUT",
+                "PATCH",
+                "DELETE",
+                "OPTIONS",
+            ],
+            "allow_headers": [
+                "Content-Type",
+                "Authorization",
+            ],
+            "expose_headers": [
+                "Content-Disposition",
+            ],
+        }
+    },
     supports_credentials=False,
+    always_send=True,
 )
+
+logger.info("CORS configured for origins: %s", ALLOWED_ORIGINS)
 
 # =========================================================
 # DATABASE INITIALIZATION
