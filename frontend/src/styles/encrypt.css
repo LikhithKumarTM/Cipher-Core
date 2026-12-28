@@ -1,0 +1,2657 @@
+/* =========================================================
+   CIPHERCORE
+   DECRYPT PAGE
+   ANIMATED UI
+========================================================= */
+
+.decrypt-page,
+.decrypt-page * {
+  box-sizing: border-box;
+}
+
+.decrypt-page {
+  min-height: 100vh;
+  width: 100%;
+  padding: 32px 50px;
+  position: relative;
+  overflow-x: hidden;
+  color: #083b5c;
+
+  background:
+    radial-gradient(
+      circle at 75% 10%,
+      rgba(14, 165, 233, .09),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 10% 90%,
+      rgba(0, 110, 255, .06),
+      transparent 25%
+    ),
+    #eaf8ff;
+}
+
+
+/* =========================================================
+   GRID
+========================================================= */
+
+.decrypt-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .45;
+
+  background-image:
+    linear-gradient(
+      rgba(14,165,233,.07) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(14,165,233,.07) 1px,
+      transparent 1px
+    );
+
+  background-size: 50px 50px;
+
+  animation:
+    gridMove 18s linear infinite;
+
+  z-index: 0;
+}
+
+@keyframes gridMove {
+  to {
+    transform: translateY(50px);
+  }
+}
+
+
+/* =========================================================
+   GLOW
+========================================================= */
+
+.decrypt-glow {
+  position: fixed;
+
+  width: 350px;
+  height: 350px;
+
+  border-radius: 50%;
+
+  filter: blur(120px);
+
+  opacity: .1;
+
+  pointer-events: none;
+
+  z-index: 0;
+}
+
+.decrypt-glow-left {
+  left: -180px;
+  top: 35%;
+
+  background: #0ea5e9;
+
+  animation:
+    glowMove 7s ease-in-out infinite;
+}
+
+.decrypt-glow-right {
+  right: -180px;
+  bottom: 5%;
+
+  background: #38bdf8;
+
+  animation:
+    glowMove 9s ease-in-out infinite reverse;
+}
+
+@keyframes glowMove {
+  50% {
+    transform:
+      translate(40px,-35px);
+  }
+}
+
+
+/* =========================================================
+   PARTICLES
+========================================================= */
+
+.decrypt-particles span {
+  position: fixed;
+
+  width: 3px;
+  height: 3px;
+
+  border-radius: 50%;
+
+  background: #0ea5e9;
+
+  opacity: .35;
+
+  bottom: -10px;
+
+  z-index: 1;
+
+  animation:
+    particleUp 7s linear infinite;
+}
+
+.decrypt-particles span:nth-child(1) {
+  left: 10%;
+}
+
+.decrypt-particles span:nth-child(2) {
+  left: 27%;
+  animation-delay: 1s;
+}
+
+.decrypt-particles span:nth-child(3) {
+  left: 44%;
+  animation-delay: 2s;
+}
+
+.decrypt-particles span:nth-child(4) {
+  left: 61%;
+  animation-delay: 3s;
+}
+
+.decrypt-particles span:nth-child(5) {
+  left: 77%;
+  animation-delay: 4s;
+}
+
+.decrypt-particles span:nth-child(6) {
+  left: 91%;
+  animation-delay: 5s;
+}
+
+@keyframes particleUp {
+
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: .4;
+  }
+
+  100% {
+    transform: translateY(-100vh);
+    opacity: 0;
+  }
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.decrypt-header {
+  position: relative;
+  z-index: 5;
+
+  max-width: 1250px;
+
+  margin: 0 auto 30px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+}
+
+.decrypt-badge {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 7px 12px;
+
+  border-radius: 20px;
+
+  background:
+    rgba(14,165,233,.07);
+
+  border:
+    1px solid rgba(14,165,233,.18);
+
+  color: #0ea5e9;
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  letter-spacing: 1.5px;
+}
+
+.decrypt-badge span {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: #0ea5e9;
+
+  box-shadow:
+    0 0 12px #0ea5e9;
+
+  animation:
+    badgePulse 1.5s infinite;
+}
+
+@keyframes badgePulse {
+  50% {
+    opacity: .3;
+  }
+}
+
+.decrypt-header h1 {
+  margin: 14px 0 8px;
+
+  font-size: 46px;
+
+  line-height: 1;
+
+  letter-spacing: -2px;
+
+  font-weight: 800;
+}
+
+.decrypt-header h1 span {
+  color: #0ea5e9;
+}
+
+.decrypt-header p {
+  margin: 0;
+
+  color: #5f8195;
+
+  font-size: 12px;
+}
+
+.decrypt-status {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 13px 18px;
+
+  border-radius: 14px;
+
+  background:
+    rgba(255,255,255,.86);
+
+  border:
+    1px solid rgba(14,165,233,.14);
+
+  backdrop-filter:
+    blur(12px);
+}
+
+.decrypt-status svg {
+  color: #0ea5e9;
+
+  font-size: 24px;
+
+  animation:
+    statusFloat 2.5s ease-in-out infinite;
+}
+
+@keyframes statusFloat {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.decrypt-status strong {
+  display: block;
+
+  color: #0f4c6e;
+
+  font-size: 11px;
+}
+
+.decrypt-status small {
+  display: block;
+
+  margin-top: 3px;
+
+  color: #7899aa;
+
+  font-size: 8px;
+}
+
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.decrypt-content {
+  position: relative;
+
+  z-index: 5;
+
+  max-width: 1250px;
+
+  margin: auto;
+
+  display: grid;
+
+  grid-template-columns:
+    1.25fr .75fr;
+
+  gap: 28px;
+}
+
+
+/* =========================================================
+   MAIN CARD
+========================================================= */
+
+.decrypt-main-card {
+  padding: 28px;
+
+  border-radius: 20px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,.94),
+      rgba(240,250,255,.96)
+    );
+
+  border:
+    1px solid rgba(255,255,255,.08);
+
+  box-shadow:
+    0 25px 70px rgba(3,105,161,.10);
+
+  backdrop-filter:
+    blur(18px);
+
+  animation:
+    cardEnter .7s ease;
+}
+
+@keyframes cardEnter {
+
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.decrypt-title {
+  display: flex;
+
+  align-items: center;
+
+  gap: 13px;
+
+  margin-bottom: 22px;
+}
+
+.decrypt-title-icon {
+  width: 45px;
+  height: 45px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px;
+
+  background:
+    rgba(14,165,233,.09);
+
+  border:
+    1px solid rgba(14,165,233,.12);
+
+  color: #0ea5e9;
+
+  animation:
+    unlockFloat 3s ease-in-out infinite;
+}
+
+@keyframes unlockFloat {
+
+  50% {
+    transform: translateY(-4px);
+
+    box-shadow:
+      0 10px 25px
+      rgba(14,165,233,.1);
+  }
+}
+
+.decrypt-title h2 {
+  margin: 0 0 4px;
+
+  font-size: 19px;
+}
+
+.decrypt-title p {
+  margin: 0;
+
+  color: #7193a5;
+
+  font-size: 10px;
+}
+
+
+/* =========================================================
+   FILE DROP
+========================================================= */
+
+.decrypt-drop {
+  min-height: 185px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border:
+    1px dashed #a9d4e5;
+
+  border-radius: 15px;
+
+  cursor: pointer;
+
+  background:
+    rgba(239,250,255,.78);
+
+  transition: .3s ease;
+
+  position: relative;
+
+  overflow: hidden;
+}
+
+.decrypt-drop::before {
+  content: "";
+
+  position: absolute;
+
+  width: 180px;
+  height: 180px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(14,165,233,.04);
+
+  filter: blur(30px);
+
+  animation:
+    uploadGlow 3s ease-in-out infinite;
+}
+
+@keyframes uploadGlow {
+
+  50% {
+    transform: scale(1.3);
+
+    opacity: .5;
+  }
+}
+
+.decrypt-drop:hover {
+  border-color: #0ea5e9;
+
+  background:
+    rgba(14,165,233,.035);
+
+  transform:
+    translateY(-2px);
+
+  box-shadow:
+    0 12px 35px
+    rgba(14,165,233,.05);
+}
+
+.decrypt-drop input {
+  display: none;
+}
+
+.decrypt-upload-icon {
+  position: relative;
+
+  z-index: 2;
+
+  width: 55px;
+  height: 55px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 15px;
+
+  background:
+    rgba(14,165,233,.08);
+
+  border:
+    1px solid rgba(14,165,233,.15);
+
+  color: #0ea5e9;
+
+  font-size: 20px;
+
+  animation:
+    uploadFloat 3s ease-in-out infinite;
+}
+
+@keyframes uploadFloat {
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.decrypt-drop h3 {
+  position: relative;
+
+  z-index: 2;
+
+  margin: 15px 0 5px;
+
+  font-size: 13px;
+}
+
+.decrypt-drop p {
+  position: relative;
+
+  z-index: 2;
+
+  margin: 0 0 7px;
+
+  color: #66889c;
+
+  font-size: 10px;
+}
+
+.decrypt-drop span {
+  position: relative;
+
+  z-index: 2;
+
+  color: #0ea5e9;
+
+  font-size: 8px;
+}
+
+
+/* =========================================================
+   SELECTED FILE
+========================================================= */
+
+.decrypt-selected-file {
+  display: flex;
+
+  align-items: center;
+
+  gap: 13px;
+
+  padding: 15px;
+
+  border-radius: 13px;
+
+  background:
+    rgba(14,165,233,.045);
+
+  border:
+    1px solid rgba(14,165,233,.16);
+
+  animation:
+    fileAppear .4s ease;
+}
+
+@keyframes fileAppear {
+
+  from {
+    opacity: 0;
+    transform: scale(.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.decrypt-file-icon {
+  width: 44px;
+  height: 44px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 11px;
+
+  background:
+    rgba(14,165,233,.1);
+
+  color: #0ea5e9;
+}
+
+.decrypt-file-info {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.decrypt-file-info strong {
+  display: block;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+
+  color: #0f4c6e;
+
+  font-size: 11px;
+}
+
+.decrypt-file-info span {
+  display: block;
+
+  margin-top: 4px;
+
+  color: #7193a5;
+
+  font-size: 8px;
+}
+
+.decrypt-selected-file button {
+  width: 32px;
+  height: 32px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+
+  border-radius: 8px;
+
+  background:
+    rgba(255,70,70,.08);
+
+  color: #dc2626;
+
+  cursor: pointer;
+
+  transition: .25s ease;
+}
+
+.decrypt-selected-file button:hover {
+  background:
+    rgba(255,70,70,.17);
+
+  transform: scale(1.08);
+}
+
+
+/* =========================================================
+   FORM
+========================================================= */
+
+.decrypt-form {
+  margin-top: 22px;
+}
+
+.decrypt-form-heading {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  margin-bottom: 16px;
+
+  color: #0ea5e9;
+
+  font-size: 10px;
+
+  font-weight: 700;
+}
+
+.decrypt-field {
+  margin-bottom: 17px;
+}
+
+.decrypt-field > label {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #9aaabd;
+
+  font-size: 9px;
+
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   INPUT
+========================================================= */
+
+.decrypt-input {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  background:
+    #f7fcff;
+
+  border:
+    1px solid #b9dce9;
+
+  border-radius: 10px;
+
+  transition: .25s ease;
+}
+
+.decrypt-input:focus-within {
+  border-color: #0ea5e9;
+
+  box-shadow:
+    0 0 0 3px
+    rgba(14,165,233,.05),
+    0 0 20px
+    rgba(14,165,233,.05);
+}
+
+.decrypt-input > svg {
+  position: absolute;
+
+  left: 13px;
+
+  color: #53677d;
+
+  font-size: 11px;
+
+  pointer-events: none;
+
+  z-index: 2;
+}
+
+.decrypt-input:focus-within > svg {
+  color: #0ea5e9;
+}
+
+.decrypt-input input {
+  width: 100%;
+
+  padding:
+    13px 50px 13px 37px;
+
+  border: none;
+
+  outline: none;
+
+  background: transparent;
+
+  color: #fff;
+
+  font-size: 10px;
+}
+
+.decrypt-input input::placeholder {
+  color: #8aa9b8;
+}
+
+
+/* =========================================================
+   PASSWORD EYE
+========================================================= */
+
+.decrypt-input button {
+  position: absolute;
+
+  right: 9px;
+
+  top: 50%;
+
+  transform:
+    translateY(-50%);
+
+  width: 32px;
+  height: 32px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border: none;
+
+  background: transparent;
+
+  color: #687c91;
+
+  cursor: pointer;
+
+  z-index: 10;
+
+  transition: .25s ease;
+}
+
+.decrypt-input button:hover {
+  color: #0ea5e9;
+
+  transform:
+    translateY(-50%)
+    scale(1.1);
+}
+
+
+/* =========================================================
+   OTP
+========================================================= */
+
+.decrypt-otp-row {
+  display: grid;
+
+  grid-template-columns:
+    1fr 105px;
+
+  gap: 8px;
+}
+
+.decrypt-send-otp {
+  border: none;
+
+  border-radius: 10px;
+
+  background:
+    rgba(14,165,233,.09);
+
+  border:
+    1px solid
+    rgba(14,165,233,.2);
+
+  color: #0ea5e9;
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition: .25s ease;
+}
+
+.decrypt-send-otp:hover:not(:disabled) {
+  background:
+    rgba(14,165,233,.16);
+
+  transform:
+    translateY(-2px);
+
+  box-shadow:
+    0 8px 22px
+    rgba(14,165,233,.08);
+}
+
+.decrypt-send-otp:disabled {
+  opacity: .5;
+
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   ALERT
+========================================================= */
+
+.decrypt-alert {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 10px 12px;
+
+  border-radius: 9px;
+
+  margin-bottom: 13px;
+
+  font-size: 9px;
+
+  animation:
+    alertAppear .3s ease;
+}
+
+@keyframes alertAppear {
+
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.decrypt-error {
+  color: #dc2626;
+
+  background:
+    rgba(255,70,70,.07);
+
+  border:
+    1px solid
+    rgba(255,70,70,.15);
+}
+
+.decrypt-success {
+  color: #0ea5e9;
+
+  background:
+    rgba(14,165,233,.06);
+
+  border:
+    1px solid
+    rgba(14,165,233,.15);
+
+  animation:
+    successAnimation .5s ease;
+}
+
+@keyframes successAnimation {
+
+  0% {
+    opacity: 0;
+    transform: scale(.95);
+  }
+
+  70% {
+    transform: scale(1.02);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
+/* =========================================================
+   PROGRESS
+========================================================= */
+
+.decrypt-progress {
+  padding: 13px;
+
+  margin-bottom: 15px;
+
+  border-radius: 10px;
+
+  background:
+    rgba(14,165,233,.04);
+
+  border:
+    1px solid
+    rgba(14,165,233,.1);
+}
+
+.decrypt-progress-header {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-bottom: 8px;
+
+  color: #8091a5;
+
+  font-size: 9px;
+}
+
+.decrypt-progress-header strong {
+  color: #0ea5e9;
+}
+
+.decrypt-progress-track {
+  height: 5px;
+
+  overflow: hidden;
+
+  border-radius: 10px;
+
+  background: #cfe8f2;
+}
+
+.decrypt-progress-bar {
+  position: relative;
+
+  height: 100%;
+
+  border-radius: 10px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #0284c7,
+      #0ea5e9,
+      #38bdf8
+    );
+
+  box-shadow:
+    0 0 14px
+    rgba(14,165,233,.55);
+
+  transition:
+    width .15s ease;
+
+  overflow: hidden;
+}
+
+.decrypt-progress-bar::after {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+
+  left: -100%;
+
+  width: 100%;
+  height: 100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255,255,255,.35),
+      transparent
+    );
+
+  animation:
+    progressShine 1.1s linear infinite;
+}
+
+@keyframes progressShine {
+
+  to {
+    left: 100%;
+  }
+}
+
+.decrypt-progress small {
+  display: block;
+
+  margin-top: 7px;
+
+  color: #7899aa;
+
+  font-size: 7px;
+}
+
+
+/* =========================================================
+   DECRYPT BUTTON
+========================================================= */
+
+.decrypt-button {
+  position: relative;
+
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 9px;
+
+  padding: 14px;
+
+  overflow: hidden;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #0ea5e9,
+      #0284c7
+    );
+
+  color: #ffffff;
+
+  font-size: 10px;
+
+  font-weight: 900;
+
+  cursor: pointer;
+
+  transition: .25s ease;
+}
+
+.decrypt-button::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: -120%;
+
+  width: 70%;
+  height: 100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255,255,255,.3),
+      transparent
+    );
+
+  transform:
+    skewX(-20deg);
+}
+
+.decrypt-button:hover:not(:disabled)::before {
+  animation:
+    buttonShine .8s ease;
+}
+
+@keyframes buttonShine {
+
+  from {
+    left: -120%;
+  }
+
+  to {
+    left: 140%;
+  }
+}
+
+.decrypt-button:hover:not(:disabled) {
+  transform:
+    translateY(-2px);
+
+  box-shadow:
+    0 12px 35px
+    rgba(14,165,233,.2);
+}
+
+.decrypt-button:disabled {
+  opacity: .55;
+
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   SPINNER
+========================================================= */
+
+.decrypt-spinner {
+  width: 13px;
+  height: 13px;
+
+  border-radius: 50%;
+
+  border:
+    2px solid
+    rgba(3,105,161,.18);
+
+  border-top-color:
+    #ffffff;
+
+  animation:
+    spinner .7s linear infinite;
+}
+
+@keyframes spinner {
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================================
+   SIDE PANEL
+========================================================= */
+
+.decrypt-side {
+  padding: 30px;
+
+  border-radius: 20px;
+
+  background:
+    rgba(255,255,255,.82);
+
+  border:
+    1px solid
+    rgba(14,165,233,.12);
+
+  backdrop-filter:
+    blur(15px);
+
+  animation:
+    sideEnter .9s ease;
+}
+
+@keyframes sideEnter {
+
+  from {
+    opacity: 0;
+
+    transform:
+      translateX(25px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateX(0);
+  }
+}
+
+
+/* =========================================================
+   UNLOCK VISUAL
+========================================================= */
+
+.decrypt-visual {
+  height: 230px;
+
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+.decrypt-orbit {
+  position: absolute;
+
+  border-radius: 50%;
+
+  border:
+    1px solid
+    rgba(14,165,233,.18);
+}
+
+.decrypt-orbit-one {
+  width: 190px;
+  height: 190px;
+
+  animation:
+    orbit 12s linear infinite;
+}
+
+.decrypt-orbit-two {
+  width: 135px;
+  height: 135px;
+
+  border-color:
+    rgba(14,165,233,.3);
+
+  animation:
+    orbitReverse 8s linear infinite;
+}
+
+@keyframes orbit {
+
+  to {
+    transform:
+      rotate(360deg);
+  }
+}
+
+@keyframes orbitReverse {
+
+  to {
+    transform:
+      rotate(-360deg);
+  }
+}
+
+.decrypt-core {
+  position: relative;
+
+  z-index: 5;
+
+  width: 94px;
+  height: 94px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 4px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(14,165,233,.18),
+      rgba(14,165,233,.02)
+    );
+
+  border:
+    1px solid
+    rgba(14,165,233,.35);
+
+  color: #0ea5e9;
+
+  box-shadow:
+    0 0 60px
+    rgba(14,165,233,.12);
+
+  animation:
+    coreFloat 3s ease-in-out infinite;
+}
+
+.decrypt-core svg {
+  font-size: 27px;
+}
+
+.decrypt-core span {
+  font-size: 11px;
+
+  font-weight: 900;
+}
+
+.decrypt-core small {
+  font-size: 6px;
+
+  letter-spacing: 1px;
+}
+
+@keyframes coreFloat {
+
+  50% {
+    transform:
+      translateY(-7px);
+
+    box-shadow:
+      0 15px 65px
+      rgba(14,165,233,.18);
+  }
+}
+
+
+/* =========================================================
+   SIDE TEXT
+========================================================= */
+
+.decrypt-side h2 {
+  margin:
+    0 0 10px;
+
+  font-size: 25px;
+
+  line-height: 1.2;
+}
+
+.decrypt-side h2 span {
+  color: #0ea5e9;
+}
+
+.decrypt-side > p {
+  margin: 0;
+
+  color: #66889c;
+
+  font-size: 10px;
+
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   FEATURES
+========================================================= */
+
+.decrypt-features {
+  margin-top: 22px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 12px;
+}
+
+.decrypt-feature {
+  display: flex;
+
+  gap: 11px;
+
+  padding: 12px;
+
+  border-radius: 11px;
+
+  background:
+    rgba(14,165,233,.045);
+
+  border:
+    1px solid
+    rgba(14,165,233,.10);
+
+  transition: .25s ease;
+}
+
+.decrypt-feature:hover {
+  transform:
+    translateX(4px);
+
+  border-color:
+    rgba(14,165,233,.15);
+
+  background:
+    rgba(14,165,233,.025);
+}
+
+.decrypt-feature-icon {
+  width: 32px;
+  height: 32px;
+
+  min-width: 32px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 8px;
+
+  background:
+    rgba(14,165,233,.08);
+
+  color: #0ea5e9;
+
+  font-size: 11px;
+}
+
+.decrypt-feature strong {
+  display: block;
+
+  color: #155e7d;
+
+  font-size: 9px;
+}
+
+.decrypt-feature p {
+  margin:
+    4px 0 0;
+
+  color: #7899aa;
+
+  font-size: 7px;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.decrypt-footer {
+  position: relative;
+
+  z-index: 5;
+
+  max-width: 1250px;
+
+  margin: 30px auto 0;
+
+  padding-top: 18px;
+
+  border-top:
+    1px solid
+    rgba(255,255,255,.05);
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  color: #8aa9b8;
+
+  font-size: 8px;
+}
+
+.decrypt-footer span:first-child {
+  color: #0ea5e9;
+
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1000px) {
+
+  .decrypt-page {
+    padding: 25px;
+  }
+
+  .decrypt-content {
+    grid-template-columns: 1fr;
+  }
+
+  .decrypt-side {
+    display: none;
+  }
+}
+
+@media (max-width: 650px) {
+
+  .decrypt-page {
+    padding: 18px;
+  }
+
+  .decrypt-header {
+    align-items: flex-start;
+  }
+
+  .decrypt-status {
+    display: none;
+  }
+
+  .decrypt-header h1 {
+    font-size: 36px;
+  }
+
+  .decrypt-main-card {
+    padding: 20px;
+  }
+
+  .decrypt-otp-row {
+    grid-template-columns: 1fr;
+  }
+
+  .decrypt-send-otp {
+    min-height: 42px;
+  }
+
+  .decrypt-footer {
+    flex-direction: column;
+
+    gap: 8px;
+
+    text-align: center;
+  }
+}
+
+@media (max-width: 400px) {
+
+  .decrypt-main-card {
+    padding: 16px;
+  }
+
+  .decrypt-header h1 {
+    font-size: 31px;
+  }
+}
+/* =========================================================
+   CIPHERCORE - ENCRYPT OTP FINAL UI FIX
+   Paste at the VERY END of decrypt.css
+========================================================= */
+
+/* OTP FIELD */
+.decrypt-field:has(.cc-otp-heading) {
+  margin-top: 20px;
+}
+
+
+/* OTP HEADER */
+.cc-otp-heading {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+
+.cc-otp-heading label {
+  margin: 0;
+  color: #9aaabd;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+
+/* OTP SENT */
+.cc-otp-sent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  padding: 5px 8px;
+
+  border-radius: 20px;
+
+  color: #0ea5e9;
+
+  background: rgba(14, 165, 233, 0.07);
+
+  border: 1px solid rgba(14, 165, 233, 0.18);
+
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+
+  white-space: nowrap;
+
+  animation: otpSentPulse 1.8s ease-in-out infinite;
+}
+
+.cc-otp-sent svg {
+  font-size: 9px;
+}
+
+@keyframes otpSentPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+
+/* =========================================================
+   OTP SECURITY CARD
+========================================================= */
+
+.cc-otp-card {
+  width: 100%;
+
+  min-height: 76px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 11px 13px;
+
+  margin-bottom: 12px;
+
+  position: relative;
+
+  overflow: hidden;
+
+  border-radius: 13px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(12, 29, 40, 0.98),
+      rgba(6, 18, 27, 0.98)
+    );
+
+  border:
+    1px solid rgba(255, 255, 255, 0.07);
+
+  box-sizing: border-box;
+
+  transition: 0.3s ease;
+}
+
+
+/* animated shine */
+
+.cc-otp-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: -120%;
+
+  width: 65%;
+  height: 100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(14, 165, 233, 0.08),
+      transparent
+    );
+
+  transform: skewX(-20deg);
+
+  animation: otpCardSweep 4s linear infinite;
+
+  pointer-events: none;
+}
+
+@keyframes otpCardSweep {
+  0% {
+    left: -120%;
+  }
+
+  50% {
+    left: 150%;
+  }
+
+  100% {
+    left: 150%;
+  }
+}
+
+
+.otp-card-active {
+  border-color:
+    rgba(14, 165, 233, 0.3);
+
+  box-shadow:
+    0 0 25px
+    rgba(14, 165, 233, 0.06);
+}
+
+
+/* =========================================================
+   OTP ICON
+========================================================= */
+
+.cc-otp-icon {
+  position: relative;
+
+  width: 52px;
+  height: 52px;
+
+  min-width: 52px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* center circle */
+
+.cc-otp-icon-center {
+  position: relative;
+
+  z-index: 5;
+
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  color: #0ea5e9;
+
+  background:
+    rgba(14, 165, 233, 0.1);
+
+  border:
+    1px solid rgba(14, 165, 233, 0.3);
+
+  animation:
+    encryptOtpFloat 2.5s ease-in-out infinite;
+}
+
+@keyframes encryptOtpFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+
+/* rings */
+
+.cc-otp-ring {
+  position: absolute;
+
+  border-radius: 50%;
+
+  border:
+    1px solid rgba(14, 165, 233, 0.3);
+
+  animation:
+    encryptOtpRing 2.5s ease-in-out infinite;
+}
+
+.cc-otp-ring.ring-one {
+  width: 44px;
+  height: 44px;
+}
+
+.cc-otp-ring.ring-two {
+  width: 56px;
+  height: 56px;
+
+  opacity: 0.45;
+
+  animation-delay: 0.5s;
+}
+
+@keyframes encryptOtpRing {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.25;
+  }
+
+  50% {
+    transform: scale(1.08);
+    opacity: 0.75;
+  }
+}
+
+
+/* =========================================================
+   OTP CONTENT
+========================================================= */
+
+.cc-otp-content {
+  flex: 1;
+
+  min-width: 0;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 4px;
+
+  position: relative;
+
+  z-index: 3;
+}
+
+.cc-otp-content strong {
+  color: #0f4c6e;
+
+  font-size: 11px;
+
+  font-weight: 800;
+
+  line-height: 1.2;
+}
+
+.cc-otp-content span {
+  color: #66889c;
+
+  font-size: 8px;
+
+  line-height: 1.45;
+}
+
+
+/* =========================================================
+   SEND OTP BUTTON
+========================================================= */
+
+.cc-send-otp {
+  position: relative;
+
+  z-index: 10;
+
+  flex-shrink: 0;
+
+  min-width: 100px;
+
+  height: 34px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  padding: 0 10px;
+
+  border-radius: 8px;
+
+  border:
+    1px solid rgba(14, 165, 233, 0.3);
+
+  background:
+    rgba(14, 165, 233, 0.08);
+
+  color: #0ea5e9;
+
+  font-size: 8px;
+
+  font-weight: 800;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition: 0.25s ease;
+}
+
+.cc-send-otp:hover:not(:disabled) {
+  transform: translateY(-2px);
+
+  background:
+    rgba(14, 165, 233, 0.15);
+
+  border-color:
+    rgba(14, 165, 233, 0.55);
+
+  box-shadow:
+    0 7px 20px
+    rgba(14, 165, 233, 0.1);
+}
+
+.cc-send-otp:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.cc-send-otp:disabled {
+  opacity: 0.45;
+
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   OTP SPINNER
+========================================================= */
+
+.cc-otp-spinner {
+  width: 11px;
+  height: 11px;
+
+  border-radius: 50%;
+
+  border:
+    2px solid
+    rgba(14, 165, 233, 0.2);
+
+  border-top-color:
+    #0ea5e9;
+
+  animation:
+    encryptOtpSpin 0.7s linear infinite;
+}
+
+@keyframes encryptOtpSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================================
+   OTP INPUT AREA
+========================================================= */
+
+.cc-otp-input-area {
+  width: 100%;
+
+  max-height: 0;
+
+  opacity: 0;
+
+  overflow: hidden;
+
+  transform:
+    translateY(-8px);
+
+  transition:
+    max-height 0.45s ease,
+    opacity 0.3s ease,
+    transform 0.45s ease;
+}
+
+.cc-otp-input-area.show-otp {
+  max-height: 180px;
+
+  opacity: 1;
+
+  transform:
+    translateY(0);
+}
+
+
+/* =========================================================
+   OTP LABEL
+========================================================= */
+
+.cc-otp-label {
+  display: flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  margin-bottom: 8px;
+
+  color: #718496;
+
+  font-size: 8px;
+
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.4px;
+}
+
+.cc-otp-label svg {
+  color: #0ea5e9;
+
+  font-size: 10px;
+}
+
+
+/* =========================================================
+   SIX OTP BOXES
+========================================================= */
+
+.cc-otp-boxes {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(6, minmax(0, 1fr));
+
+  gap: 7px;
+}
+
+.cc-otp-boxes input {
+  width: 100%;
+
+  height: 45px;
+
+  min-width: 0;
+
+  padding: 0;
+
+  text-align: center;
+
+  border-radius: 9px;
+
+  border:
+    1px solid #b7d9e6;
+
+  outline: none;
+
+  background:
+    #f7fcff;
+
+  color: #f3f8fa;
+
+  font-size: 17px;
+
+  font-weight: 800;
+
+  box-sizing: border-box;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.cc-otp-boxes input:hover:not(:disabled) {
+  border-color:
+    rgba(14, 165, 233, 0.35);
+}
+
+.cc-otp-boxes input:focus {
+  border-color:
+    #0ea5e9;
+
+  background:
+    rgba(14, 165, 233, 0.04);
+
+  box-shadow:
+    0 0 0 3px
+      rgba(14, 165, 233, 0.06),
+    0 0 18px
+      rgba(14, 165, 233, 0.08);
+
+  transform:
+    translateY(-2px);
+}
+
+.cc-otp-boxes input.filled {
+  color:
+    #0ea5e9;
+
+  border-color:
+    rgba(14, 165, 233, 0.5);
+
+  background:
+    rgba(14, 165, 233, 0.05);
+
+  box-shadow:
+    0 0 12px
+    rgba(14, 165, 233, 0.05);
+
+  animation:
+    encryptOtpFilled 0.2s ease;
+}
+
+@keyframes encryptOtpFilled {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.4;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.cc-otp-boxes input:disabled {
+  opacity: 0.5;
+
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   OTP TIMER
+========================================================= */
+
+.cc-otp-helper {
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-top: 8px;
+
+  color: #7899aa;
+
+  font-size: 8px;
+}
+
+.cc-otp-helper span {
+  display: flex;
+
+  align-items: center;
+
+  gap: 5px;
+}
+
+.cc-otp-helper svg {
+  color: #0ea5e9;
+}
+
+.cc-otp-helper strong {
+  color: #0ea5e9;
+
+  font-size: 8px;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+  .cc-otp-card {
+    flex-wrap: wrap;
+
+    gap: 10px;
+  }
+
+  .cc-otp-content {
+    min-width: calc(100% - 65px);
+  }
+
+  .cc-send-otp {
+    width: 100%;
+
+    margin-top: 2px;
+  }
+
+  .cc-otp-boxes {
+    gap: 5px;
+  }
+
+  .cc-otp-boxes input {
+    height: 42px;
+
+    font-size: 16px;
+  }
+
+}
+
+@media (max-width: 420px) {
+
+  .cc-otp-boxes {
+    gap: 4px;
+  }
+
+  .cc-otp-boxes input {
+    height: 40px;
+
+    border-radius: 8px;
+
+    font-size: 15px;
+  }
+
+}
+
+/* =========================================================
+   CIPHERCORE - SKY BLUE FINAL UI
+   ========================================================= */
+.decrypt-page {
+  color:#075985 !important;
+  background:
+    radial-gradient(circle at 78% 8%,rgba(56,189,248,.28),transparent 30%),
+    radial-gradient(circle at 8% 88%,rgba(14,165,233,.20),transparent 28%),
+    linear-gradient(135deg,#dff6ff 0%,#f7fdff 48%,#dff5ff 100%) !important;
+}
+.decrypt-main-card,.decrypt-side,.decrypt-status{
+  background:rgba(255,255,255,.90)!important;
+  border-color:rgba(14,165,233,.18)!important;
+  box-shadow:0 20px 55px rgba(3,105,161,.10)!important;
+}
+.decrypt-header h1,.decrypt-title h2,.decrypt-side h2,
+.decrypt-file-info strong,.decrypt-status strong,.cc-otp-content strong{
+  color:#075985!important;
+}
+.decrypt-header h1 span,.decrypt-side h2 span,.decrypt-badge,
+.decrypt-status svg,.decrypt-title-icon,.decrypt-form-heading,
+.decrypt-upload-icon,.decrypt-drop span,.decrypt-core,
+.decrypt-feature-icon,.decrypt-footer span:first-child,
+.cc-otp-sent,.cc-otp-label svg,.cc-otp-helper svg,
+.cc-otp-helper strong,.cc-otp-boxes input.filled{
+  color:#0284c7!important;
+}
+.decrypt-drop,.decrypt-input,.cc-otp-card,.cc-otp-boxes input,.decrypt-feature{
+  background:rgba(239,250,255,.82)!important;
+  border-color:#b7dce9!important;
+}
+.decrypt-drop:hover,.decrypt-input:focus-within,.cc-otp-boxes input:focus{
+  border-color:#0ea5e9!important;
+  box-shadow:0 0 0 3px rgba(14,165,233,.10),0 0 22px rgba(14,165,233,.10)!important;
+}
+.decrypt-button{
+  background:linear-gradient(135deg,#38bdf8,#0ea5e9,#0284c7)!important;
+  color:#fff!important;
+  box-shadow:0 12px 30px rgba(14,165,233,.22)!important;
+}
+.decrypt-button:hover:not(:disabled){
+  box-shadow:0 15px 38px rgba(14,165,233,.30)!important;
+}
+.decrypt-progress-bar{
+  background:linear-gradient(90deg,#38bdf8,#0ea5e9,#0284c7)!important;
+}
+.decrypt-core{
+  background:radial-gradient(circle,rgba(56,189,248,.22),rgba(56,189,248,.04))!important;
+  border-color:rgba(14,165,233,.38)!important;
+  box-shadow:0 0 60px rgba(14,165,233,.18)!important;
+}
+.decrypt-orbit,.decrypt-orbit-two{border-color:rgba(14,165,233,.28)!important}
+.decrypt-particles span{background:#0ea5e9!important}
+.decrypt-glow-left,.decrypt-glow-right{background:#38bdf8!important}
+.decrypt-error{color:#b91c1c!important;background:#fff5f5!important;border-color:#fecaca!important}
+.decrypt-success{color:#047857!important;background:#ecfdf5!important;border-color:#a7f3d0!important}
+.cc-otp-card{background:linear-gradient(135deg,#effaff,#fff)!important}
+.cc-otp-icon-center{color:#0ea5e9!important;background:rgba(56,189,248,.13)!important;border-color:rgba(14,165,233,.30)!important}
+.cc-otp-ring{border-color:rgba(14,165,233,.30)!important}
+.cc-send-otp{background:rgba(56,189,248,.12)!important;border-color:rgba(14,165,233,.35)!important;color:#0284c7!important}
+.cc-send-otp:hover:not(:disabled){background:rgba(56,189,248,.20)!important;border-color:#0ea5e9!important}
+.cc-otp-boxes input{background:#f7fcff!important;color:#075985!important}
+.cc-otp-boxes input.filled{background:#eaf8ff!important;border-color:rgba(14,165,233,.50)!important}
+.cc-otp-spinner{border-color:rgba(14,165,233,.25)!important;border-top-color:#0ea5e9!important}
+
+
+/* =========================================================
+   CIPHERCORE — DASHBOARD LIGHT THEME
+   Matches the Dashboard white / lavender / violet design
+========================================================= */
+
+.decrypt-page {
+  --cc-bg: #f7f8fc;
+  --cc-surface: #ffffff;
+  --cc-surface-soft: #fafaff;
+  --cc-primary: #6c4df6;
+  --cc-primary-dark: #5638df;
+  --cc-purple-soft: #f0edff;
+  --cc-text: #171a2d;
+  --cc-muted: #7d8195;
+  --cc-border: #e6e8f1;
+  --cc-green: #20b486;
+  --cc-blue: #2f94d1;
+  --cc-orange: #f4a34f;
+
+  padding: 30px 42px 24px;
+  color: var(--cc-text);
+  background:
+    radial-gradient(circle at 82% 7%, rgba(108,77,246,.10), transparent 28%),
+    radial-gradient(circle at 4% 92%, rgba(47,148,209,.055), transparent 25%),
+    linear-gradient(135deg, #f8f9fd 0%, #f5f5fb 52%, #f0f0f9 100%);
+}
+
+.decrypt-grid {
+  opacity: .28;
+  background-image:
+    linear-gradient(rgba(108,77,246,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(108,77,246,.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.decrypt-glow-left { background:#6c4df6; opacity:.055; }
+.decrypt-glow-right { background:#d946ef; opacity:.045; }
+.decrypt-particles span { background:#6c4df6; opacity:.18; }
+
+.decrypt-header {
+  max-width: 1435px;
+  min-height: 116px;
+  margin: 0 auto 22px;
+  padding: 22px 28px;
+  border: 1px solid #e4e1f4;
+  border-radius: 25px;
+  background: rgba(255,255,255,.90);
+  box-shadow: 0 12px 34px rgba(40,34,82,.055);
+  backdrop-filter: blur(14px);
+}
+
+.decrypt-badge {
+  padding: 7px 12px;
+  color: var(--cc-primary);
+  border: 1px solid #dcd5ff;
+  background: #f2efff;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 800;
+}
+
+.decrypt-badge span { background: var(--cc-green); box-shadow:0 0 0 4px rgba(32,180,134,.09); }
+
+.decrypt-header h1,
+.decrypt-title h2,
+.decrypt-side h2,
+.decrypt-form-heading,
+.decrypt-feature strong,
+.decrypt-status strong { color: var(--cc-text); }
+
+.decrypt-header h1 {
+  margin: 12px 0 5px;
+  font-size: clamp(36px, 4vw, 52px);
+  line-height: 1;
+  letter-spacing: -2px;
+  font-weight: 850;
+}
+
+.decrypt-header h1 span,
+.decrypt-side h2 span { color: var(--cc-primary); }
+
+.decrypt-header p,
+.decrypt-title p,
+.decrypt-side > p,
+.decrypt-feature p,
+.decrypt-status small,
+.decrypt-drop p,
+.decrypt-footer { color: var(--cc-muted); }
+
+.decrypt-status {
+  min-width: 205px;
+  padding: 15px 18px;
+  border: 1px solid #e7e9f2;
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(42,35,86,.06);
+}
+
+.decrypt-status svg { color: var(--cc-primary); }
+
+.decrypt-content {
+  position: relative;
+  z-index: 3;
+  max-width: 1435px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(360px, .78fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+.decrypt-main-card,
+.decrypt-side {
+  border: 1px solid var(--cc-border);
+  border-radius: 24px;
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 14px 38px rgba(40,34,82,.065);
+}
+
+.decrypt-main-card { padding: 27px; }
+.decrypt-side { padding: 28px 28px 24px; min-height: 650px; }
+
+.decrypt-title { padding-bottom: 20px; border-bottom:1px solid #eef0f5; }
+.decrypt-title-icon {
+  width: 50px; height:50px; border-radius:15px;
+  color:var(--cc-primary); background:var(--cc-purple-soft);
+  box-shadow:none;
+}
+.decrypt-title h2 { font-size:22px; letter-spacing:-.5px; }
+.decrypt-title p { font-size:12px; }
+
+.decrypt-drop {
+  min-height: 205px;
+  margin-top: 22px;
+  border: 1.5px dashed #d9d5ee;
+  border-radius: 19px;
+  background: #fbfbfe;
+  transition: .25s ease;
+}
+.decrypt-drop:hover {
+  border-color: #a997ff;
+  background:#faf9ff;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(108,77,246,.07);
+}
+.decrypt-upload-icon {
+  width: 58px; height:58px; border-radius:16px;
+  color:var(--cc-primary); background:#f0edff;
+  box-shadow:none;
+}
+.decrypt-drop h3 { color:var(--cc-text); font-size:15px; }
+.decrypt-drop span { color:var(--cc-green); font-size:10px; font-weight:700; }
+
+.decrypt-selected-file {
+  margin-top:22px;
+  border:1px solid #e5e6ef;
+  background:#fafaff;
+  border-radius:17px;
+}
+.decrypt-file-icon { color:var(--cc-primary); background:#efecff; }
+.decrypt-file-info strong { color:var(--cc-text); }
+.decrypt-file-info span { color:var(--cc-muted); }
+.decrypt-selected-file button { color:#8c8fa1; background:#f0f1f6; }
+
+.decrypt-form { margin-top:24px; }
+.decrypt-form-heading { color:var(--cc-primary); letter-spacing:1px; font-size:11px; }
+.decrypt-field > label { color:#62677a; }
+.decrypt-input {
+  border:1px solid #e2e4ed;
+  background:#fff;
+  border-radius:14px;
+  box-shadow:none;
+}
+.decrypt-input:focus-within {
+  border-color:#8068f7;
+  box-shadow:0 0 0 4px rgba(108,77,246,.09);
+}
+.decrypt-input > svg { color:#9699ab; }
+.decrypt-input:focus-within > svg { color:var(--cc-primary); }
+.decrypt-input input { color:#171a2d !important; -webkit-text-fill-color:#171a2d !important; }
+.decrypt-input input::placeholder { color:#a0a3b1; }
+.decrypt-input button { color:var(--cc-primary); }
+
+.decrypt-otp-row { gap:10px; }
+.decrypt-send-otp {
+  border:1px solid #dcd6ff;
+  color:var(--cc-primary);
+  background:#f3f0ff;
+  border-radius:13px;
+}
+.decrypt-send-otp:hover:not(:disabled) { background:#ebe6ff; }
+
+.decrypt-alert { border-radius:13px; }
+.decrypt-progress-track { background:#ececf3; }
+.decrypt-progress-bar { background:linear-gradient(90deg,#6548ee,#9a72ff); }
+
+.decrypt-button {
+  border-radius:14px;
+  background:linear-gradient(100deg,#6548ee,#7c3aed,#d946ef);
+  box-shadow:0 12px 25px rgba(108,77,246,.20);
+}
+.decrypt-button:hover:not(:disabled) { box-shadow:0 16px 30px rgba(108,77,246,.27); }
+
+.decrypt-side { display:flex; flex-direction:column; align-items:center; text-align:center; }
+.decrypt-visual {
+  width:100%; height:270px;
+  display:grid; place-items:center;
+  position:relative;
+}
+.decrypt-orbit { border-color:rgba(108,77,246,.14); }
+.decrypt-core {
+  width:116px; height:116px;
+  border:1px solid #dcd7fa;
+  background:#fff;
+  color:var(--cc-primary);
+  box-shadow:0 18px 42px rgba(108,77,246,.13), inset 0 0 0 12px #f6f4ff;
+}
+.decrypt-core svg { color:var(--cc-primary); }
+.decrypt-core span { color:var(--cc-primary); }
+.decrypt-core small { color:#8d82c7; }
+
+.decrypt-side h2 {
+  margin: 2px 0 10px;
+  font-size:28px;
+  line-height:1.15;
+  letter-spacing:-1px;
+}
+.decrypt-side > p { max-width:360px; font-size:12px; line-height:1.7; }
+.decrypt-features { width:100%; margin-top:22px; text-align:left; }
+.decrypt-feature {
+  border:1px solid #e9eaf1;
+  background:#fbfbfd;
+  border-radius:15px;
+}
+.decrypt-feature:hover { border-color:#d8d1ff; background:#faf9ff; }
+.decrypt-feature-icon {
+  color:var(--cc-primary);
+  background:#efecff;
+}
+.decrypt-feature p { color:#9195a6; }
+
+.decrypt-footer {
+  max-width:1435px;
+  margin:18px auto 0;
+  padding:4px 4px 0;
+  border-top:1px solid #e9eaf1;
+}
+.decrypt-footer span:first-child { color:var(--cc-primary); }
+
+/* OTP component — dashboard palette */
+.cc-otp-card { border-color:#e4e1f0 !important; background:#fff !important; box-shadow:0 12px 30px rgba(40,34,82,.05) !important; }
+.cc-otp-icon { color:var(--cc-primary) !important; background:#efecff !important; }
+.cc-otp-heading { color:var(--cc-text) !important; }
+.cc-otp-label { color:#64697b !important; }
+.cc-otp-helper { color:var(--cc-muted) !important; }
+.cc-otp-input-area { border-color:#e2deef !important; background:#fff !important; }
+.cc-otp-input-area:focus-within { border-color:var(--cc-primary) !important; box-shadow:0 0 0 4px rgba(108,77,246,.08) !important; }
+.cc-otp-boxes input { color:#171a2d !important; -webkit-text-fill-color:#171a2d !important; }
+.cc-send-otp { color:var(--cc-primary) !important; background:#f0edff !important; border-color:#ddd7ff !important; }
+.cc-otp-sent { color:var(--cc-green) !important; }
+
+@media (max-width: 1100px) {
+  .decrypt-page { padding:24px; }
+  .decrypt-content { grid-template-columns:1fr; }
+  .decrypt-side { min-height:520px; }
+}
+
+@media (max-width: 700px) {
+  .decrypt-page { padding:16px; }
+  .decrypt-header { padding:20px; border-radius:20px; }
+  .decrypt-header h1 { font-size:36px; }
+  .decrypt-status { display:none; }
+  .decrypt-main-card,.decrypt-side { border-radius:20px; padding:20px; }
+  .decrypt-otp-row { flex-direction:column; }
+  .decrypt-send-otp { width:100%; }
+}

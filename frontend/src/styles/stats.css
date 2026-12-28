@@ -1,0 +1,65 @@
+.stats-section{
+
+    width:90%;
+    max-width:1400px;
+
+    margin:auto;
+
+    padding:100px 0;
+
+    text-align:center;
+}
+
+.stats-section h2{
+
+    font-size:42px;
+
+    margin-bottom:60px;
+}
+
+.stats-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+    gap:25px;
+}
+
+.stat-card{
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:18px;
+
+    padding:40px;
+
+    backdrop-filter:blur(15px);
+
+    transition:.35s;
+}
+
+.stat-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 0 30px rgba(0,230,118,.25);
+}
+
+.stat-card h1{
+
+    color:#00E676;
+
+    font-size:48px;
+
+    margin-bottom:15px;
+}
+
+.stat-card p{
+
+    color:#C5D0DF;
+
+    font-size:18px;
+}

@@ -1,0 +1,958 @@
+/* =========================================================
+   CIPHERCORE SIDEBAR
+   PREMIUM WHITE / VIOLET / PURPLE / PINK
+========================================================= */
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+
+    width: 260px;
+
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 28px 18px 22px;
+
+    overflow: hidden;
+
+    z-index: 1000;
+
+    background:
+        linear-gradient(
+            180deg,
+            #ffffff 0%,
+            #fbf9ff 55%,
+            #f5f1ff 100%
+        );
+
+    border-right: 1px solid #e6e0f2;
+
+    color: #171326;
+
+    box-shadow:
+        8px 0 35px rgba(79,53,200,0.07);
+}
+
+
+/* =========================================================
+   ANIMATED BACKGROUND GLOWS
+========================================================= */
+
+.sidebar::before {
+    content: "";
+
+    position: absolute;
+
+    width: 230px;
+    height: 230px;
+
+    top: -90px;
+    left: -100px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(101,72,238,0.16),
+            transparent 70%
+        );
+
+    filter: blur(25px);
+
+    pointer-events: none;
+
+    animation:
+        sidebarGlowOne 8s ease-in-out infinite alternate;
+}
+
+.sidebar::after {
+    content: "";
+
+    position: absolute;
+
+    width: 250px;
+    height: 250px;
+
+    right: -130px;
+    bottom: 40px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(217,70,239,0.13),
+            transparent 70%
+        );
+
+    filter: blur(30px);
+
+    pointer-events: none;
+
+    animation:
+        sidebarGlowTwo 9s ease-in-out infinite alternate;
+}
+
+@keyframes sidebarGlowOne {
+
+    0% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(35px, 45px);
+    }
+
+    100% {
+        transform: translate(15px, 80px);
+    }
+}
+
+@keyframes sidebarGlowTwo {
+
+    0% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(-35px, -25px);
+    }
+
+    100% {
+        transform: translate(-10px, -70px);
+    }
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.sidebar-logo {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 8px 12px 25px;
+
+    margin-bottom: 22px;
+
+    border-bottom:
+        1px solid #eeeaf6;
+
+    animation:
+        sidebarLogoIn .7s ease both;
+}
+
+@keyframes sidebarLogoIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   LOGO ICON
+========================================================= */
+
+.logo-icon {
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 13px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #6548ee,
+            #7c3aed,
+            #8b5cf6
+        ) !important;
+
+    border: none !important;
+
+    color: white !important;
+
+    font-size: 21px;
+
+    box-shadow:
+        0 8px 25px rgba(101,72,238,0.23);
+
+    animation:
+        logoPulse 3s ease-in-out infinite;
+}
+
+@keyframes logoPulse {
+
+    0%,100% {
+        box-shadow:
+            0 7px 20px rgba(101,72,238,0.18);
+    }
+
+    50% {
+        box-shadow:
+            0 10px 30px rgba(101,72,238,0.35);
+    }
+}
+
+
+/* =========================================================
+   LOGO TEXT
+========================================================= */
+
+.logo-content {
+    display: flex;
+
+    flex-direction: column;
+}
+
+.logo-title {
+    font-size: 23px;
+
+    font-weight: 800;
+
+    letter-spacing: -0.5px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #6548ee,
+            #7c3aed,
+            #d946ef
+        );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    background-clip: text;
+
+    color: transparent !important;
+}
+
+.logo-subtitle {
+    margin-top: 3px;
+
+    color: #8e879f !important;
+
+    font-size: 8px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+
+/* =========================================================
+   MENU
+========================================================= */
+
+.sidebar-menu {
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+    flex: 1;
+
+    overflow-y: auto;
+
+    padding-right: 2px;
+}
+
+.sidebar-menu::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb {
+    background:
+        linear-gradient(
+            #6548ee,
+            #d946ef
+        );
+
+    border-radius: 10px;
+}
+
+
+/* =========================================================
+   MENU LABEL
+========================================================= */
+
+.menu-label {
+    color: #9790a6 !important;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+
+    padding: 5px 14px 8px;
+}
+
+
+/* =========================================================
+   MENU LINK
+========================================================= */
+
+.sidebar-link {
+    position: relative;
+
+    min-height: 54px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 0 15px;
+
+    border-radius: 13px;
+
+    border: 1px solid transparent;
+
+    color: #625c70 !important;
+
+    text-decoration: none;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    overflow: hidden;
+
+    transition:
+        background .25s ease,
+        color .25s ease,
+        transform .25s ease,
+        box-shadow .25s ease,
+        border-color .25s ease;
+
+    animation:
+        sidebarMenuIn .5s ease both;
+}
+
+@keyframes sidebarMenuIn {
+
+    from {
+        opacity: 0;
+        transform: translateX(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* =========================================================
+   MENU ICON
+========================================================= */
+
+.sidebar-icon {
+    width: 25px;
+    height: 25px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    color: #81798f !important;
+
+    font-size: 18px;
+
+    transition:
+        transform .25s ease,
+        color .25s ease;
+}
+
+.sidebar-link:hover .sidebar-icon {
+    color: #6548ee !important;
+
+    transform:
+        translateX(3px)
+        scale(1.08);
+}
+
+
+/* =========================================================
+   MENU TEXT
+========================================================= */
+
+.sidebar-text {
+    transition:
+        transform .25s ease;
+}
+
+.sidebar-link:hover .sidebar-text {
+    transform: translateX(2px);
+}
+
+
+/* =========================================================
+   HOVER
+========================================================= */
+
+.sidebar-link:hover {
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(101,72,238,.09),
+            rgba(217,70,239,.04)
+        ) !important;
+
+    border-color: #e4dcf5;
+
+    color: #6548ee !important;
+
+    transform: translateX(3px);
+
+    box-shadow:
+        0 7px 20px rgba(101,72,238,.06);
+}
+
+
+/* =========================================================
+   ACTIVE
+========================================================= */
+
+.sidebar-link.active {
+
+    background:
+        linear-gradient(
+            135deg,
+            #6548ee 0%,
+            #7c3aed 55%,
+            #9b45e8 100%
+        ) !important;
+
+    border-color: transparent !important;
+
+    color: white !important;
+
+    font-weight: 700;
+
+    transform: translateX(2px);
+
+    box-shadow:
+        0 10px 28px
+        rgba(101,72,238,.25);
+
+    animation:
+        activePulse 3s ease-in-out infinite;
+}
+
+@keyframes activePulse {
+
+    0%,100% {
+        box-shadow:
+            0 8px 22px rgba(101,72,238,.20);
+    }
+
+    50% {
+        box-shadow:
+            0 12px 32px rgba(101,72,238,.34);
+    }
+}
+
+.sidebar-link.active .sidebar-icon {
+    color: white !important;
+}
+
+.sidebar-link.active:hover {
+    transform: translateX(2px);
+
+    color: white !important;
+}
+
+
+/* =========================================================
+   ACTIVE SHINE
+========================================================= */
+
+.sidebar-link.active::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -100%;
+
+    width: 65%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.25),
+            transparent
+        );
+
+    transform: skewX(-20deg);
+
+    animation:
+        sidebarActiveSweep 4s ease-in-out infinite;
+}
+
+@keyframes sidebarActiveSweep {
+
+    0%,55% {
+        left: -100%;
+    }
+
+    80%,100% {
+        left: 140%;
+    }
+}
+
+
+/* =========================================================
+   ACTIVE LINE
+========================================================= */
+
+.active-line {
+    position: absolute;
+
+    left: 0;
+    top: 10px;
+    bottom: 10px;
+
+    width: 4px;
+
+    background: white !important;
+
+    border-radius:
+        0 5px 5px 0;
+}
+
+
+/* =========================================================
+   ACTIVE DOT
+========================================================= */
+
+.active-dot {
+
+    width: 6px;
+    height: 6px;
+
+    margin-left: auto;
+
+    background: white !important;
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 9px rgba(255,255,255,.9);
+
+    animation:
+        activeDotPulse 1.8s infinite;
+}
+
+@keyframes activeDotPulse {
+
+    0%,100% {
+        opacity: .55;
+        transform: scale(.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.25);
+    }
+}
+
+
+/* =========================================================
+   SECURITY STATUS
+========================================================= */
+
+.sidebar-security {
+
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin: 15px 4px;
+
+    padding: 13px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(32,180,134,.07),
+            rgba(101,72,238,.04)
+        ) !important;
+
+    border:
+        1px solid rgba(32,180,134,.16) !important;
+
+    border-radius: 13px;
+
+    animation:
+        securityStatusFloat 4s ease-in-out infinite;
+}
+
+@keyframes securityStatusFloat {
+
+    0%,100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-2px);
+    }
+}
+
+.security-icon {
+
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 9px;
+
+    color: #20b486 !important;
+
+    background:
+        rgba(32,180,134,.10) !important;
+}
+
+.security-info {
+
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1;
+}
+
+.security-info span {
+
+    color: #9a93a8 !important;
+
+    font-size: 8px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+}
+
+.security-info strong {
+
+    margin-top: 2px;
+
+    color: #302b3d !important;
+
+    font-size: 12px;
+}
+
+.status-dot {
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #20b486 !important;
+
+    box-shadow:
+        0 0 10px rgba(32,180,134,.55) !important;
+
+    animation:
+        statusPulse 2s infinite;
+}
+
+@keyframes statusPulse {
+
+    0%,100% {
+        opacity: .55;
+        transform: scale(.85);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+
+/* =========================================================
+   LOGOUT
+========================================================= */
+
+.sidebar-logout {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 100%;
+
+    min-height: 55px;
+
+    border: none !important;
+
+    border-radius: 13px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ef476f,
+            #d93662
+        ) !important;
+
+    color: white !important;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 11px;
+
+    font-size: 15px;
+
+    font-weight: 650;
+
+    cursor: pointer;
+
+    overflow: hidden;
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+}
+
+.sidebar-logout::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -100%;
+
+    width: 60%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.25),
+            transparent
+        );
+
+    transform: skewX(-20deg);
+
+    animation:
+        logoutSweep 4s ease-in-out infinite;
+}
+
+@keyframes logoutSweep {
+
+    0%,55% {
+        left: -100%;
+    }
+
+    80%,100% {
+        left: 130%;
+    }
+}
+
+.sidebar-logout:hover {
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 12px 28px
+        rgba(239,71,111,.24);
+}
+
+.logout-icon {
+    display: flex;
+
+    transition:
+        transform .25s ease;
+}
+
+.sidebar-logout:hover .logout-icon {
+
+    transform:
+        translateX(-3px)
+        rotate(-5deg);
+}
+
+
+/* =========================================================
+   REMOVE UNWANTED MENU ITEMS
+========================================================= */
+
+.sidebar-link[href="/login-history"],
+.sidebar-link[href="/devices"],
+.sidebar-link[href="/usb"] {
+    display: none !important;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        width: 240px;
+    }
+
+    .logo-title {
+        font-size: 21px;
+    }
+
+    .sidebar-link {
+        min-height: 51px;
+
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .sidebar {
+        width: 215px;
+
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .sidebar-logo {
+        padding-left: 5px;
+    }
+
+    .logo-subtitle,
+    .security-info {
+        display: none;
+    }
+
+    .sidebar-security {
+        justify-content: center;
+    }
+
+    .sidebar-link {
+        gap: 11px;
+    }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sidebar::before,
+    .sidebar::after,
+    .sidebar-logo,
+    .logo-icon,
+    .sidebar-link,
+    .sidebar-link.active,
+    .sidebar-link.active::after,
+    .active-dot,
+    .sidebar-security,
+    .status-dot,
+    .sidebar-logout::before {
+        animation: none !important;
+    }
+}
+
+/* =========================================================
+   SIDEBAR TEXT — BLACK
+========================================================= */
+
+.sidebar-link,
+.sidebar-text,
+.sidebar-link .sidebar-text,
+.sidebar-menu .sidebar-link {
+    color: #000000 !important;
+}
+
+.sidebar-link:hover,
+.sidebar-link:hover .sidebar-text {
+    color: #000000 !important;
+}
+
+/* Keep active item text white */
+.sidebar-link.active,
+.sidebar-link.active .sidebar-text {
+    color: #ffffff !important;
+}
+
+/* Icons black for inactive items */
+.sidebar-link .sidebar-icon {
+    color: #000000 !important;
+}
+
+/* Active icon stays white */
+.sidebar-link.active .sidebar-icon {
+    color: #ffffff !important;
+}
+
+/* Main menu label */
+.menu-label {
+    color: #000000 !important;
+}
+
+/* Settings and other inactive menu text */
+.settings-menu-item,
+.settings-menu-text,
+.settings-menu-text strong {
+    color: #000000 !important;
+}

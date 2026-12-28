@@ -1,0 +1,47 @@
+@'
+# Python environments
+.venv/
+.venv-1/
+venv/
+env/
+ENV/
+backend/venv/
+
+# Python cache
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# React / Node
+node_modules/
+frontend/node_modules/
+dist/
+build/
+coverage/
+
+# Generated user files
+backend/encrypted/
+backend/decrypted/
+uploads/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs and temporary files
+*.log
+tempCodeRunnerFile.py
+
+# Python testing
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+'@ | Set-Content .gitignore

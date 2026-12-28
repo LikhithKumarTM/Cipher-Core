@@ -1,0 +1,99 @@
+.navbar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:1000;
+
+    background:rgba(8,16,32,.75);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.nav-container{
+    width:90%;
+    max-width:1400px;
+    margin:auto;
+
+    height:80px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    color:#00E676;
+    font-size:30px;
+    font-weight:700;
+}
+
+.logo-icon{
+    font-size:32px;
+}
+
+.nav-links{
+    display:flex;
+    gap:35px;
+}
+
+.nav-links a{
+    color:white;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:#00E676;
+}
+
+.nav-buttons{
+    display:flex;
+    gap:15px;
+}
+
+.login-btn,
+.register-btn{
+    padding:10px 24px;
+    border-radius:10px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.login-btn{
+    border:2px solid #00E676;
+    color:#00E676;
+}
+
+.login-btn:hover{
+    background:#00E676;
+    color:#081018;
+}
+
+.register-btn{
+    background:#00E676;
+    color:#081018;
+}
+
+.register-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 0 18px rgba(0,230,118,.6);
+}
+
+@media(max-width:900px){
+
+.nav-links{
+    display:none;
+}
+
+.logo{
+    font-size:24px;
+}
+
+.nav-container{
+    height:72px;
+}
+}
