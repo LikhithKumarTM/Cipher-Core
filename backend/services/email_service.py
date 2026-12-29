@@ -11,15 +11,7 @@ RESEND_API_URL = "https://api.resend.com/emails"
 
 
 def send_email(receiver, subject, body):
-    """
-    Send email through Resend HTTPS API.
-
-    Returns:
-        True: Email accepted by Resend.
-
-    Raises:
-        RuntimeError: If configuration or email sending fails.
-    """
+    """Send email through Resend HTTPS API."""
 
     api_key = os.getenv("RESEND_API_KEY")
     sender = os.getenv(
@@ -47,7 +39,9 @@ def send_email(receiver, subject, body):
         data=json.dumps(payload).encode("utf-8"),
         headers={
             "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "User-Agent": "CipherCore-OTP-Service/1.0"
         },
         method="POST"
     )
