@@ -1,138 +1,108 @@
-import smtplib
+
+import json
 import logging
-import ssl
-
-from email.mime.text import MIMEText
-from email.utils import formataddr
-
-from config import Config
+import os
+import urllib.request
+import urllib.error
 
 logger = logging.getLogger(__name__)
+
+RESEND_API_URL = "https://api.resend.com/emails"
 
 
 def send_email(receiver, subject, body):
     """
-    Send an email using the SMTP configuration in Config.
+    Send email through Resend HTTPS API.
 
     Returns:
-        True: Email accepted by SMTP server.
+        True: Email accepted by Resend.
 
     Raises:
-        RuntimeError: If SMTP connection or email sending fails.
+        RuntimeError: If configuration or email sending fails.
     """
 
-    sender = Config.MAIL_DEFAULT_SENDER or Config.MAIL_USERNAME
-    username = Config.MAIL_USERNAME
-    password = Config.MAIL_PASSWORD
-    mail_server = Config.MAIL_SERVER
-    mail_port = int(Config.MAIL_PORT)
-    use_tls = Config.MAIL_USE_TLS
+    api_key = os.getenv("RESEND_API_KEY")
+    sender = os.getenv(
+        "RESEND_FROM",
+        "CipherCore <onboarding@resend.dev>"
+    )
 
-    # Validate configuration
     if not receiver:
         raise ValueError("Recipient email is missing.")
 
-    if not all([
-        sender,
-        username,
-        password,
-        mail_server
-    ]):
+    if not api_key:
         raise RuntimeError(
-            "Missing SMTP configuration. "
-            "Check your .env and config.py."
+            "Missing RESEND_API_KEY environment variable."
         )
 
-    # Create email message
-    msg = MIMEText(body, "plain", "utf-8")
+    payload = {
+        "from": sender,
+        "to": [receiver],
+        "subject": subject,
+        "text": body
+    }
 
-    msg["Subject"] = subject
-    msg["From"] = formataddr(
-        ("CipherCore Security Suite", sender)
+    request = urllib.request.Request(
+        RESEND_API_URL,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json"
+        },
+        method="POST"
     )
-    msg["To"] = receiver
-
-    context = ssl.create_default_context()
 
     try:
+        logger.info("Sending email through Resend API.")
 
-        logger.info(
-            "Connecting to SMTP server %s:%s",
-            mail_server,
-            mail_port
-        )
-
-        with smtplib.SMTP(
-            mail_server,
-            mail_port,
+        with urllib.request.urlopen(
+            request,
             timeout=30
-        ) as server:
+        ) as response:
 
-            server.ehlo()
-
-            if use_tls:
-
-                server.starttls(context=context)
-                server.ehlo()
-
-            server.login(username, password)
-
-            server.sendmail(
-                sender,
-                [receiver],
-                msg.as_string()
+            result = json.loads(
+                response.read().decode("utf-8")
             )
 
-        logger.info("Email successfully accepted by SMTP server.")
+            email_id = result.get("id")
 
-        return True
+            if not email_id:
+                raise RuntimeError(
+                    "Resend did not return an email ID."
+                )
 
-    except smtplib.SMTPResponseException as exc:
-
-        error_message = (
-            exc.smtp_error.decode(
-                "utf-8",
-                errors="replace"
+            logger.info(
+                "Email accepted by Resend. ID: %s",
+                email_id
             )
-            if isinstance(exc.smtp_error, bytes)
-            else str(exc.smtp_error)
+
+            return True
+
+    except urllib.error.HTTPError as exc:
+
+        error_body = exc.read().decode(
+            "utf-8",
+            errors="replace"
         )
 
         logger.error(
-            "SMTP rejected email. Code: %s, Message: %s",
-            exc.smtp_code,
-            error_message
+            "Resend API rejected email. HTTP %s: %s",
+            exc.code,
+            error_body
         )
 
-        if (
-            exc.smtp_code == 550
-            and (
-                "5.4.5" in error_message
-                or "sending limit" in error_message.lower()
-            )
-        ):
-
-            raise RuntimeError(
-                "Gmail sending limit reached. "
-                "Please try again later."
-            ) from exc
-
         raise RuntimeError(
-            f"SMTP rejected the email. "
-            f"Code: {exc.smtp_code}"
+            f"Resend email sending failed. HTTP {exc.code}."
         ) from exc
 
     except (
-        smtplib.SMTPException,
-        OSError,
-        ssl.SSLError
+        urllib.error.URLError,
+        TimeoutError,
+        OSError
     ) as exc:
 
-        logger.exception(
-            "SMTP connection or sending failed."
-        )
+        logger.exception("Resend connection failed.")
 
         raise RuntimeError(
-            "Could not connect to or send email "
-            "through the SMTP server."
+            "Could not connect to Resend email service."
         ) from exc
