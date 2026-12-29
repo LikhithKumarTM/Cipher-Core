@@ -19,7 +19,7 @@ import {
 
 import "../styles/dashboard.css";
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = "https://cipher-core-1.onrender.com/api";
 
 export default function Dashboard() {
   const navigate = useNavigate();

@@ -2,7 +2,7 @@
 import React, { useEffect, useState, useCallback } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 
-const API_BASE = "http://localhost:5000/api/vault";
+const API_BASE = "https://cipher-core-1.onrender.com/api/vault";
 
 // =========================================================
 // TOKEN HELPER

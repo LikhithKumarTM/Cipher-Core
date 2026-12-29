@@ -2,7 +2,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://127.0.0.1:5000/api",
+  baseURL: "https://cipher-core-1.onrender.com/api",
   timeout: 30000,
   headers: {
     Accept: "application/json",
@@ -53,7 +53,6 @@ const getValidToken = () => {
     localStorage.setItem("access_token", token);
 
     return token;
-
   } catch (error) {
     console.warn("Invalid authentication token:", error.message);
     clearAuthTokens();

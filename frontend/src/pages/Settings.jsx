@@ -206,7 +206,7 @@ export default function Settings() {
       }
 
       const response = await fetch(
-        "http://127.0.0.1:5000/api/auth/change-password",
+        "https://cipher-core-1.onrender.com/api/auth/change-password",
         {
           method: "PUT",
           headers: {
