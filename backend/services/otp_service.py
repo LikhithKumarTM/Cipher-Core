@@ -1,4 +1,5 @@
 
+import logging
 from datetime import datetime, timedelta
 
 from database.database import db
@@ -6,6 +7,8 @@ from models.otp import OTP
 
 from utils.otp_generator import generate_otp
 from services.email_service import send_email
+
+logger = logging.getLogger(__name__)
 
 
 def create_and_send_otp(user):
@@ -40,11 +43,12 @@ Do not share this OTP with anyone.
         db.session.add(otp_record)
         db.session.commit()
 
+        logger.info("Registration OTP processed successfully.")
         return True
 
     except Exception:
         db.session.rollback()
-        print("Registration OTP sending failed.")
+        logger.exception("Registration OTP sending failed.")
         return False
 
 
@@ -69,16 +73,13 @@ If you did not request a password reset, ignore this email.
 """
 
     try:
-        # Send the email first.
         send_email(user.email, subject, body)
 
-        # Invalidate previous unused OTPs for this user.
         OTP.query.filter_by(
             user_id=user.id,
             is_used=False
         ).update({"is_used": True})
 
-        # Save the new OTP.
         otp_record = OTP(
             user_id=user.id,
             otp_code=otp_code,
@@ -89,9 +90,10 @@ If you did not request a password reset, ignore this email.
         db.session.add(otp_record)
         db.session.commit()
 
+        logger.info("Password reset OTP processed successfully.")
         return True
 
     except Exception:
         db.session.rollback()
-        print("Password reset OTP sending failed.")
+        logger.exception("Password reset OTP sending failed.")
         return False
