@@ -3,7 +3,7 @@ import axios from "axios";
 
 const api = axios.create({
   baseURL: "https://cipher-core-1.onrender.com/api",
-  timeout: 30000,
+  timeout: 65000,
   headers: {
     Accept: "application/json",
   },
