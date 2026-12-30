@@ -1682,17 +1682,16 @@
     }
 }
 
-/* Tablet */
+/* Tablet & Mobile (sidebar switches to slide-over drawer) */
 @media (max-width: 900px) {
-    .dashboard-layout > .sidebar {
-        width: 250px;
-        min-width: 250px;
-        flex-basis: 250px;
+    .dashboard-layout {
+        display: block !important;
     }
 
     .dashboard-page {
-        width: calc(100% - 250px) !important;
-        margin-left: 250px !important;
+        width: 100% !important;
+        margin-left: 0 !important;
+        padding: 78px 18px 24px !important;
     }
 
     .stats-grid {
@@ -1701,6 +1700,16 @@
 
     .dashboard-main-grid,
     .dashboard-bottom-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    .dashboard-page {
+        padding: 74px 12px 22px !important;
+    }
+
+    .stats-grid {
         grid-template-columns: 1fr;
     }
 }

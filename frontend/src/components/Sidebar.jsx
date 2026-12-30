@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 import {
@@ -13,7 +13,9 @@ import {
   FaShieldAlt,
   FaClock,
   FaDesktop,
-  FaUsb
+  FaUsb,
+  FaBars,
+  FaTimes
 } from "react-icons/fa";
 
 import api from "../services/api";
@@ -24,6 +26,24 @@ export default function Sidebar() {
   const navigate = useNavigate();
 
   const [loggingOut, setLoggingOut] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  // Close mobile drawer when navigating to another page
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [location.pathname]);
+
+  // Prevent background scroll while mobile drawer is open
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [mobileOpen]);
 
   const menu = [
     {
@@ -126,7 +146,39 @@ export default function Sidebar() {
   };
 
   return (
-    <aside className="sidebar">
+    <>
+      {/* Mobile Top Bar */}
+      <header className="mobile-topbar">
+        <Link
+          to="/dashboard"
+          className="mobile-topbar-brand"
+          onClick={() => setMobileOpen(false)}
+        >
+          <span className="mobile-topbar-logo">
+            <FaShieldAlt />
+          </span>
+          <span className="mobile-topbar-title">CipherCore</span>
+        </Link>
+
+        <button
+          type="button"
+          className="mobile-menu-toggle"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={mobileOpen}
+        >
+          {mobileOpen ? <FaTimes /> : <FaBars />}
+        </button>
+      </header>
+
+      {/* Mobile Backdrop */}
+      <div
+        className={mobileOpen ? "sidebar-backdrop open" : "sidebar-backdrop"}
+        onClick={() => setMobileOpen(false)}
+        aria-hidden="true"
+      />
+
+      <aside className={mobileOpen ? "sidebar mobile-open" : "sidebar"}>
 
       {/* Animated background glows */}
       <div className="sidebar-glow glow-one"></div>
@@ -144,6 +196,15 @@ export default function Sidebar() {
             SECURITY SUITE
           </span>
         </div>
+
+        <button
+          type="button"
+          className="sidebar-close-btn"
+          onClick={() => setMobileOpen(false)}
+          aria-label="Close navigation menu"
+        >
+          <FaTimes />
+        </button>
       </div>
 
       {/* Navigation Menu */}
@@ -157,6 +218,7 @@ export default function Sidebar() {
             <Link
               key={item.path}
               to={item.path}
+              onClick={() => setMobileOpen(false)}
               className={
                 active
                   ? "sidebar-link active"
@@ -216,5 +278,6 @@ export default function Sidebar() {
       </button>
 
     </aside>
+    </>
   );
 }

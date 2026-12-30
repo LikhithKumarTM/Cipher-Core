@@ -756,7 +756,7 @@
   .register-card-header h2 { font-size: 20px; }
   .register-icon { width: 46px; height: 46px; flex-basis: 46px; }
   .input-wrapper input { height: 52px; font-size: 13px; }
-  .register-visual { min-height: 280px; }
+  .register-visual { min-height: 260px; max-width: 100%; overflow: hidden; }
   .register-orbit { width: 245px; }
   .register-shield { width: 120px; height: 120px; }
   .register-shield svg { font-size: 36px; }
